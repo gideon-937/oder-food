@@ -571,7 +571,7 @@ function addFoodToCart(foodId) {
         btn.textContent = "✓ Added";
         setTimeout(() => {
             btn.textContent = originalText;
-        }, 1000);
+        }, 100);
     }
 }
 
