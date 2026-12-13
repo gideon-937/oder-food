@@ -561,12 +561,17 @@ function addFoodToCart(foodId) {
             stockLimit: stock
         });
     }
-
-    saveCart();
+       saveCart();
     displayCart();
 
-    if (cart) {
-        cart.classList.add("active");
+    // Brief confirmation on the button
+    const btn = document.querySelector(`.add-cart-btn[data-id="${foodId}"]`);
+    if (btn) {
+        const originalText = btn.textContent;
+        btn.textContent = "✓ Added";
+        setTimeout(() => {
+            btn.textContent = originalText;
+        }, 1000);
     }
 }
 

@@ -6,63 +6,104 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Gideon 5 Star Hotnel</title>
+    <meta name="description" content="Order delicious meals from Gideon 5 Star Hotel at affordable prices.">
+
+    <title>Gideon 5 Star Hotel | Order Food</title>
 
     <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
 
-    <!-- ====================================== -->
-    <!-- HEADER -->
-    <!-- ====================================== -->
+    <!-- ================= HEADER ================= -->
 
-   
-<header>
-    <nav class="nav-bar">
+    <header class="site-header" id="home">
 
-        <!-- Customer Navigation -->
-        <ul>
-            <li><a href="#">Home</a></li>
-            <li><a href="#">Contacts</a></li>
-            <li><a href="#">About Us</a></li>
-            <li><a href="#">Help</a></li>
-        </ul>
+        <nav class="nav-bar">
 
-    </nav>
-</header>
+            <a href="#home" class="logo">
+                <span class="logo-icon">G</span>
 
+                <span class="logo-name">
+                    GIDEON
+                    <small>5 STAR HOTEL</small>
+                </span>
+            </a>
 
-    <!-- ====================================== -->
-    <!-- PAGE HEADING -->
-    <!-- ====================================== -->
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Our Menu</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
 
-    <div id="heading">
+        </nav>
 
-        <h1>AFFORDABLE PRICE</h1>
-
-        <h3>
-            Any complaints about food visit cashier
-        </h3>
-
-    </div>
+    </header>
 
 
-    <!-- ====================================== -->
-    <!-- MAIN CONTENT -->
-    <!-- ====================================== -->
+    <!-- ================= WELCOME SECTION ================= -->
+
+    <section class="welcome-section">
+
+        <div class="welcome-content">
+
+            <span class="welcome-label">
+                WELCOME TO GIDEON 5 STAR HOTEL
+            </span>
+
+            <h1>
+                Delicious Food.
+                <span>Affordable Prices.</span>
+            </h1>
+
+            <p>
+                Enjoy freshly prepared meals, excellent taste
+                and quality service at prices you will love.
+            </p>
+
+            <a href="#menu" class="welcome-button">
+                Explore Our Menu →
+            </a>
+
+        </div>
+
+        <div class="welcome-image">
+
+            <img
+                src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1000"
+                alt="Fresh and delicious restaurant meal">
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
 
     <main>
 
 
-        <!-- ====================================== -->
-        <!-- FOOD FROM DATABASE -->
-        <!-- ====================================== -->
+        <!-- ================= PAGE HEADING ================= -->
+
+        <section id="heading">
+
+            <span class="section-label">OUR FOOD COLLECTION</span>
+
+            <h2>Discover Our Delicious Menu</h2>
+
+            <h3>
+                Quality food, great taste and affordable prices.
+            </h3>
+
+        </section>
+
+
+        <!-- ================= FOOD FROM DATABASE ================= -->
 
         <section
             class="food-container"
-            id="food-container"
-        >
+            id="food-container">
 
             <p id="food-loading">
                 Loading food...
@@ -71,142 +112,204 @@
         </section>
 
 
-        <!-- ====================================== -->
-        <!-- SHOPPING CART ICON -->
-        <!-- ====================================== -->
+        <!-- ================= ABOUT SECTION ================= -->
 
-        <div class="cart-icon">
+        <section class="about-section" id="about">
+
+            <div class="about-content">
+
+                <span>ABOUT US</span>
+
+                <h2>Good Food. Great Experience.</h2>
+
+                <p>
+                    At Gideon 5 Star Hotel, we believe that
+                    good food creates memorable experiences.
+
+                    Our commitment is to provide delicious meals
+                    at affordable prices while making ordering
+                    simple and convenient.
+                </p>
+
+                <a href="#menu" class="about-button">
+                    Order Your Favourite Meal
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= WHY CHOOSE US ================= -->
+
+        <section class="features-section">
+
+            <div class="features-heading">
+
+                <span>WHY CHOOSE US</span>
+
+                <h2>Enjoy Every Moment</h2>
+
+            </div>
+
+            <div class="features-container">
+
+                <div class="feature-card">
+                    <span>🍽️</span>
+                    <h3>Delicious Meals</h3>
+                    <p>Enjoy freshly prepared and tasty meals.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span>💰</span>
+                    <h3>Affordable Prices</h3>
+                    <p>Quality food at friendly prices.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span>📱</span>
+                    <h3>Easy Ordering</h3>
+                    <p>Order your favourite food conveniently.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SHOPPING CART ICON ================= -->
+
+        <div class="cart-icon" role="button" tabindex="0"
+             aria-label="Open shopping cart">
 
             🛒
 
-            <span id="cart-count">
-                0
-            </span>
+            <span id="cart-count">0</span>
 
         </div>
 
 
-        <!-- ====================================== -->
-        <!-- SHOPPING CART -->
-        <!-- ====================================== -->
+        <!-- ================= SHOPPING CART ================= -->
 
-        <div
-            class="cart"
-            id="cart"
-        >
+        <div class="cart" id="cart">
 
 
-            <!-- ====================================== -->
             <!-- CART HEADER -->
-            <!-- ====================================== -->
 
             <div class="cart-header">
 
-                <h2>
-                    Shopping Basket
-                </h2>
+                <h2>Your Shopping Basket</h2>
 
                 <button
                     id="close-cart"
                     type="button"
-                >
+                    aria-label="Close shopping cart">
+
                     &times;
+
                 </button>
 
             </div>
 
 
-            <!-- ====================================== -->
             <!-- CART ITEMS -->
-            <!-- ====================================== -->
 
             <div id="cart-items">
 
-                <!-- JavaScript adds cart items here -->
+                <!-- JavaScript inserts cart items here -->
 
             </div>
 
 
-            <!-- ====================================== -->
             <!-- CART FOOTER -->
-            <!-- ====================================== -->
 
             <div class="cart-footer">
 
 
                 <!-- TOTAL -->
+
                 <h3>
 
                     Total: Ksh
 
-                    <span id="cart-total">
-                        0
-                    </span>
+                    <span id="cart-total">0</span>
 
                 </h3>
 
 
-                <!-- ====================================== -->
-                <!-- CHECKOUT BUTTON -->
-                <!-- ====================================== -->
+                <!-- CHECKOUT -->
 
                 <button
                     id="checkout-btn"
-                    type="button"
-                >
-                    Checkout
+                    type="button">
+
+                    Proceed to Payment
+
                 </button>
-<!-- ====================================== -->
-<!-- MPESA PAYMENT BOX -->
-<!-- ====================================== -->
-
-<div
-    id="payment-box"
-    style="display: none;"
->
-
-    <!-- CUSTOMER NAME -->
-    <input
-        type="text"
-        id="customer-name"
-        placeholder="Enter your name"
-        required
-        autocomplete="name"
-    >
 
 
-    <!-- CUSTOMER PHONE -->
-    <input
-        type="tel"
-        id="phone"
-        placeholder="0712345678"
-        maxlength="10"
-        inputmode="numeric"
-        autocomplete="tel"
-        required
-    >
+                <!-- ================= MPESA PAYMENT ================= -->
+
+                <div
+                    id="payment-box"
+                    style="display: none;">
+
+                    <h3>M-Pesa Payment</h3>
+
+                    <p>
+                        Enter your details to receive
+                        your M-Pesa payment request.
+                    </p>
 
 
-    <!-- PAY NOW -->
-    <button
-        id="pay-btn"
-        type="button"
-    >
-        Pay Now
-    </button>
+                    <!-- CUSTOMER NAME -->
 
-</div>
+                    <label for="customer-name">
+                        Your Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="customer-name"
+                        placeholder="Enter your full name"
+                        required
+                        autocomplete="name">
 
 
+                    <!-- CUSTOMER PHONE -->
 
-                <!-- ====================================== -->
-                <!-- PAYMENT STATUS -->
-                <!-- ====================================== -->
+                    <label for="phone">
+                        M-Pesa Phone Number
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        placeholder="0712345678"
+                        maxlength="10"
+                        inputmode="numeric"
+                        autocomplete="tel"
+                        required>
+
+
+                    <!-- PAY NOW -->
+
+                    <button
+                        id="pay-btn"
+                        type="button">
+
+                        Pay Now
+
+                    </button>
+
+                </div>
+
+
+                <!-- ================= PAYMENT STATUS ================= -->
 
                 <div
                     id="payment-status"
-                    style="display: none;"
-                >
+                    style="display: none;">
 
                     <p id="payment-status-text">
                         Waiting for payment confirmation...
@@ -222,86 +325,59 @@
     </main>
 
 
-    <!-- ====================================== -->
-    <!-- FOOTER -->
-    <!-- ====================================== -->
+    <!-- ================= FOOTER ================= -->
 
-    <footer class="footer">
-
+    <footer class="footer" id="contact">
 
         <div class="footer-container">
 
 
-            <!-- HOTEL -->
+            <!-- HOTEL INFORMATION -->
+
             <div class="footer-section">
 
-                <h2>
-                    ORDER FOOD
-                </h2>
+                <h2>GIDEON 5 STAR HOTEL</h2>
 
                 <p>
                     Delicious meals served fresh every day.
+                    Quality food at affordable prices.
                 </p>
 
             </div>
 
 
             <!-- QUICK LINKS -->
+
             <div class="footer-section">
 
-                <h3>
-                    Quick Links
-                </h3>
+                <h3>Quick Links</h3>
 
                 <ul>
 
-                    <li>
-                        <a href="#">
-                            Home
-                        </a>
-                    </li>
+                    <li><a href="#home">Home</a></li>
 
-                    <li>
-                        <a href="#">
-                            Menu
-                        </a>
-                    </li>
+                    <li><a href="#menu">Our Menu</a></li>
 
-                    <li>
-                        <a href="#">
-                            About Us
-                        </a>
-                    </li>
+                    <li><a href="#about">About Us</a></li>
 
-                    <li>
-                        <a href="#">
-                            Contact
-                        </a>
-                    </li>
+                    <li><a href="#contact">Contact</a></li>
 
                 </ul>
 
             </div>
 
 
-            <!-- CONTACT -->
+            <!-- CONTACT INFORMATION -->
+
             <div class="footer-section">
 
-                <h3>
-                    Contact
-                </h3>
+                <h3>Contact Us</h3>
 
-                <p>
-                    📍 Nairobi, Kenya
-                </p>
+                <p>📍 Nairobi, Kenya</p>
 
-                <p>
-                    📞 +254 732784535
-                </p>
+                <p>📞 +254 732784535</p>
 
-                <p>
-                    ✉️ samuelwaswa@gmail.com
-                </p>
+                <p>✉️ samuelwaswa@gmail.com</p>
 
             </div>
 
@@ -311,19 +387,14 @@
 
         <hr>
 
-
         <p class="copyright">
-
-            © 2026 ORDER FOOD. All Rights Reserved.
-
+            © 2026 Gideon 5 Star Hotel. All Rights Reserved.
         </p>
 
     </footer>
 
 
-    <!-- ====================================== -->
-    <!-- JAVASCRIPT -->
-    <!-- ====================================== -->
+    <!-- ================= JAVASCRIPT ================= -->
 
     <script src="script.js"></script>
 
