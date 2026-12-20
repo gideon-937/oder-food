@@ -46,6 +46,7 @@ let stockRefreshInProgress = false;
 let paymentPollingOrderId = null;
 
 const foodStockMap = new Map();
+let lastAddedFoodId = null;
 
 // ======================================
 // RESTORE SAVED CART
@@ -561,19 +562,49 @@ function addFoodToCart(foodId) {
             stockLimit: stock
         });
     }
-       saveCart();
+       lastAddedFoodId = String(foodId);
+
+    saveCart();
     displayCart();
 
-    // Brief confirmation on the button
-    const btn = document.querySelector(`.add-cart-btn[data-id="${foodId}"]`);
+    // Visible confirmation: coloured line on the card + green button
+    const btn = document.querySelector(
+        `.add-cart-btn[data-id="${foodId}"]`
+    );
+
     if (btn) {
-        const originalText = btn.textContent;
+        const card = btn.closest(".hero");
+
+        if (card) {
+            card.classList.remove("added-highlight");
+            void card.offsetWidth; // restarts the animation on repeat clicks
+            card.classList.add("added-highlight");
+
+            setTimeout(() => {
+                card.classList.remove("added-highlight");
+            }, 1000);
+        }
+
+        if (!btn.dataset.originalText) {
+            btn.dataset.originalText = btn.textContent.trim();
+        }
+
         btn.textContent = "✓ Added";
-        setTimeout(() => {
-            btn.textContent = originalText;
-        }, 100);
+        btn.classList.add("btn-added");
+
+        clearTimeout(btn._addedTimer);
+        btn._addedTimer = setTimeout(() => {
+            btn.textContent = btn.dataset.originalText;
+            btn.classList.remove("btn-added");
+        }, 1000);
     }
+
+    // Clear the cart highlight after it has been shown
+    setTimeout(() => {
+        lastAddedFoodId = null;
+    }, 1000);
 }
+
 
 // ======================================
 // DISPLAY SHOPPING CART
@@ -619,6 +650,9 @@ function displayCart() {
 
         const cartItem = document.createElement("div");
         cartItem.className = "cart-item";
+                if (String(item.foodId) === lastAddedFoodId) {
+            cartItem.classList.add("cart-item-added");
+        }
 
         cartItem.innerHTML = `
             ${

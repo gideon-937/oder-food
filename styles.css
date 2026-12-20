@@ -848,6 +848,57 @@ h3 {
     .welcome-image {
         flex: 1;
     }
+    .hero {
+    position: relative;
+}
+
+/* Coloured line around the food card */
+.hero.added-highlight {
+    outline: 3px solid #25a244;
+    outline-offset: -3px;
+    animation: cardFlash 1.5s ease;
+}
+
+/* Coloured line sweeping across the top of the card */
+.hero.added-highlight::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 5px;
+    background: #25a244;
+    border-radius: 4px;
+    animation: lineGrow 0.6s ease forwards;
+}
+
+@keyframes lineGrow {
+    from { width: 0; }
+    to   { width: 100%; }
+}
+
+@keyframes cardFlash {
+    0%   { box-shadow: 0 0 0 0 rgba(37, 162, 68, 0.6); }
+    50%  { box-shadow: 0 0 16px 4px rgba(37, 162, 68, 0.5); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 162, 68, 0); }
+}
+
+/* Button turns green */
+.add-cart-btn.btn-added {
+    background: #25a244 !important;
+    color: #fff !important;
+}
+
+/* Newly added item in the cart */
+.cart-item.cart-item-added {
+    border-left: 5px solid #25a244;
+    background: rgba(37, 162, 68, 0.1);
+    animation: cartItemFlash 1.5s ease;
+}
+
+@keyframes cartItemFlash {
+    from { background: rgba(37, 162, 68, 0.35); }
+    to   { background: rgba(37, 162, 68, 0.1); }
+}
 
     #heading,
     .food-container,
